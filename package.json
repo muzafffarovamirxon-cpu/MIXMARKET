@@ -1,0 +1,15 @@
+{
+  "name": "mix-market",
+  "version": "1.0.0",
+  "description": "MIX MARKET - Manga, kiyim, uyinchoqlar do'koni",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-telegram-bot-api": "^0.64.0",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2"
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIX MARKET - Manga, Kiyim, Uyinchoqlar va boshqalar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <h1>MIX MARKET</h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Mahsulotlarni qidirish...">
+                <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </div>
+            <div class="settings-icon" onclick="toggleSettings()">
+                <i class="fas fa-cog"></i>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <ul>
+                <li class="active" onclick="filterCategory('all')"><i class="fas fa-th-large"></i> Barchasi</li>
+
+                <li onclick="filterCategory('kiyim')"><i class="fas fa-tshirt"></i> Kiyim</li>
+                <li onclick="filterCategory('butsa')"><i class="fas fa-shoe-prints"></i> Butsalar</li>
+                <li onclick="filterCategory('boshqa')"><i class="fas fa-box"></i> Boshqa</li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h2>MIX MARKETga xush kelibsiz!</h2>
+            <p>Marketda kiyim va futbolkalar va yana juda chiroyli butsalar arzon narxda</p>
+            <a href="#products" class="btn">Xarid qilish</a>
+        </div>
+    </div>
+</section>
+
+<section id="products" class="products">
+    <div class="container">
+        <h2 class="section-title">Mahsulotlar</h2>
+        <div id="productGrid" class="product-grid"></div>
+    </div>
+</section>
+
+<div id="cartModal" class="cart-modal">
+    <div class="cart-content">
+        <div class="cart-header">
+            <h2>Savat <i class="fas fa-shopping-cart"></i></h2>
+            <span class="close" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-total">
+            <p>Jami: <span id="cartTotal">0</span> so'm</p>
+        </div>
+        <div class="order-form">
+            <h3>Buyurtma ma'lumotlari</h3>
+            <input type="text" id="orderName" placeholder="Ismingiz" required>
+            <input type="tel" id="orderPhone" placeholder="Telefon raqamingiz" required>
+            <input type="text" id="orderAddress" placeholder="Manzilingiz" required>
+            <button class="btn" onclick="checkout()">Buyurtma berish</button>
+        </div>
+    </div>
+</div>
+
+<div id="settingsModal" class="cart-modal">
+    <div class="cart-content">
+        <div class="cart-header">
+            <h2><i class="fas fa-robot"></i> Telegram Bot sozlamalari</h2>
+            <span class="close" onclick="toggleSettings()">&times;</span>
+        </div>
+        <div class="settings-body">
+            <p style="margin-bottom:15px;color:#636e72;font-size:14px;">
+                Telegram bot orqali buyurtmalar haqida xabar oling.
+            </p>
+            <div class="form-group">
+                <label>Bot Token:</label>
+                <input type="text" id="botToken" placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz">
+            </div>
+            <button class="btn" onclick="saveBotToken()" style="width:100%;margin-bottom:10px;">
+                <i class="fas fa-save"></i> Saqlash
+            </button>
+            <div id="botStatus" style="margin-top:15px;padding:15px;border-radius:10px;background:#f5f5f5;font-size:14px;">
+                Bot holati tekshirilmoqda...
+            </div>
+            <hr style="margin:20px 0;border:none;border-top:1px solid #eee;">
+            <p style="font-size:13px;color:#636e72;">
+                <strong>Qo'llanma:</strong><br>
+                1. Telegramda <a href="https://t.me/BotFather" target="_blank">@BotFather</a> ga yozing<br>
+                2. <code>/newbot</code> buyrug'ini yuboring<br>
+                3. Bot nomini kiriting (masalan: MixMarketBot)<br>
+                4. Token ni nusxalang va yuqoriga joylang<br>
+                5. Saqlang va botga <code>/start</code> buyrug'ini yuboring
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MIX MARKET</h3>
+                <p>Manga, kiyim, uyinchoqlar va boshqa mahsulotlar onlayn do'koni.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kategoriyalar</h3>
+                <ul>
+                    <li>Manga</li>
+                    <li>Kiyim</li>
+                    <li>Butsalar</li>
+                    <li>Boshqa</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Bog'lanish</h3>
+                <p><i class="fas fa-envelope"></i> info@mixmarket.uz</p>
+                <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
+                <p><i class="fas fa-map-marker-alt"></i> Toshkent, O'zbekiston</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MIX MARKET. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
